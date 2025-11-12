@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Ladataan...</title>
+  <style>
+    /* Kaikki CSS-tyylit pysyvät täysin samoina kuin ennen */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #121212;
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      background: #1f1f1f;
+      border-bottom: 2px solid #333;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .kysymysalue {
+      max-width: 900px;
+      width: 90%;
+      min-height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #222;
+      color: #fff;
+      border: 2px solid #444;
+      border-radius: 12px;
+      padding: 20px;
+      word-wrap: break-word;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      transition: opacity 0.5s ease; /* Lyhennettiin häivytystä hieman */
+      opacity: 0; /* Aluksi näkymätön */
+    }
+
+/* Tämä UUSI sääntö kumoaa laatikon ulkoasun */
+    .kysymysalue.welcome-style {
+      background: none;
+      border: none;
+      
+      /* "suuremmalla fontilla" */
+      font-size: clamp(1.7rem, 3vw, 2.5rem); /* Suurempi pohjafontti */
+      font-weight: 300; /* Hieman ohuempi teksti */
+      line-height: 1.6;
+    }
+
+    /* Tämä UUSI sääntö muotoilee tervetuloviestin otsikon */
+    .kysymysalue.welcome-style h2 {
+      font-size: clamp(2.5rem, 5vw, 3.8rem); /* Reilusti suurempi otsikko */
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #4a6cf7; /* Käytetään napin sinistä tehostevärinä */
+    }
+
+    /* Luokka näkyvälle laatikolle */
+    .kysymysalue.visible {
+      opacity: 1;
+    }
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #1f1f1f;
+      border-top: 2px solid #333;
+    }
+    button, select {
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 12px;
+      background: #4a6cf7;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    select {
+       background: #333; /* Eri väri valikolle */
+       margin-right: 10px;
+    }
+    button:hover {
+      background: #3452c8;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    Ladataan...
+  </header>
+
+  <main>
+    <div class="kysymysalue" id="question-box">
+      </div>
+  </main>
+
+  <footer>
+    <select id="category"></select>
+    
+    <button id="random-btn">Arvo kysymys</button>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
